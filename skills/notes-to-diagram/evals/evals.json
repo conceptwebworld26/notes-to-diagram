@@ -1,0 +1,65 @@
+{
+  "skill_name": "notes-to-diagram",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Attached are my meeting notes from the product sync. Turn the returns process into a flowchart.",
+      "expected_output": "A flowchart covering request -> window check -> label -> receive -> QC -> refund/ship-back, with both branches labelled on every decision. Attendees, TODOs and next-meeting lines excluded. The unresolved 30-vs-45 day question reported as a gap.",
+      "files": [
+        "messy-meeting-notes.txt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's our database spreadsheet - one tab per table. Build me an ERD from it.",
+      "expected_output": "erDiagram with one entity per sheet, attributes typed from the header rows, PK/FK marked where the notes indicate keys, cardinality inferred and listed as assumptions. Every relationship has a verb label.",
+      "files": [
+        "schema.xlsx"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a sequence diagram from these API notes",
+      "expected_output": "sequenceDiagram with declared participants, ordered messages, responses dashed, branching in an alt/else block, and any request lacking a stated response called out as a gap rather than invented.",
+      "files": [
+        "api-notes.pdf"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Take this doc and give me a C4 container diagram of the system.",
+      "expected_output": "C4Container at a single consistent level, external systems marked System_Ext, tech named on each container, every Rel labelled with an action and a protocol. Offer of a context-level view as a companion.",
+      "files": [
+        "architecture.docx"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I pasted some rough points below - can you diagram this? [notes describing one entity moving through statuses]",
+      "expected_output": "Correctly infers a state diagram (not a flowchart), states its reasoning in one line, uses stateDiagram-v2 with [*] start and end and a trigger label on every transition.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Turn this spec into a flowchart and give me the files for Mermaid, draw.io and Lucidchart, plus PNGs and a PDF of everything.",
+      "expected_output": "Asks once for platforms/formats or honours the ones stated, then produces mermaid/, drawio/, lucidchart/ and images/ folders plus diagrams.pdf. The .drawio contains real shapes matching the node count, the lucidchart folder has both routes and an IMPORT md. All files presented.",
+      "files": [
+        "spec.docx"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I need this sequence diagram as a draw.io file",
+      "expected_output": "Produces the Mermaid sequence diagram, and rather than flattening lifelines into boxes, explains that a node-edge draw.io version would misrepresent it and offers draw.io's Insert > Advanced > Mermaid path. Does not silently ship a wrong conversion.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Make a gantt chart from this project plan and put it in Lucidchart",
+      "expected_output": "Gantt in Mermaid with dateFormat and id-based dependencies; lucidchart bundle correctly identifies gantt as covered by Lucid's Mermaid panel and gives the Diagram-as-code route, noting the paid-plan requirement.",
+      "files": [
+        "plan.xlsx"
+      ]
+    }
+  ]
+}
